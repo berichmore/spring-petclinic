@@ -16,6 +16,7 @@
 package org.springframework.samples.petclinic.system;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.GetMapping;
 
 /**
@@ -35,3 +36,9 @@ class CrashController {
 	}
 
 }
+
+// 스프링부트에서 예외를 보고 이렇게 처리하는 걸 보여주려고 하는거구나
+// 실무에서는 모든 메서드마다 try-catch를 넣지 않습니ㅏㄷ.
+// 코드가 너무 지저분해지기 때문이죠, 대신 @ControllerAdvice
+// 같은 기능을 이용해 에러 처리만 전담하는 클래스를 만듭니다.
+//

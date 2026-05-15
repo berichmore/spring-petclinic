@@ -1,21 +1,44 @@
 <!DOCTYPE html>
-
-<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'error')}">
-
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>나의 커스텀 에러 페이지</title>
+</head>
 <body>
-  <img src="../static/resources/images/pets.png" th:src="@{/resources/images/pets.png}" />
-  <!-- Title: Something happened -->
-  <h2 th:text="#{somethingHappened}">Something happened...</h2>
+<h1>문제가 생겼습니다!</h1>
 
-  <!-- Status-specific error message -->
-  <p th:switch="${status}">
-    <span th:case="404" th:text="#{error.404}">The requested page was not found.</span>
-    <span th:case="500" th:text="#{error.500}">An internal server error occurred.</span>
-    <span th:case="*" th:text="#{error.general}">An unexpected error occurred.</span>
-  </p>
+<p>에러 메시지: <span th:text="${message}">기본 메시지</span></p>
 
-  <!-- Exception message (for developers) -->
-  <p th:text="${message}">Exception message</p>
+<div th:switch="${status}">
+
+</div>
+
+<a th:href="@{/}">메인 화면으로 돌아가기</a>
 </body>
-
 </html>
+
+
+
+<!--<!DOCTYPE html>-->
+
+<!--<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'error')}">-->
+
+<!--<body>-->
+<!--  <img src="../static/resources/images/pets.png" th:src="@{/resources/images/pets.png}" />-->
+<!--  &lt;!&ndash; Title: Something happened &ndash;&gt;-->
+<!--  <h2 th:text="#{somethingHappened}">Something happened...</h2>-->
+
+<!--  &lt;!&ndash; Status-specific error message &ndash;&gt;-->
+<!--  <p th:switch="${status}">-->
+<!--    <span th:case="404" th:text="#{error.404}">The requested page was not found.</span>-->
+<!--    <span th:case="500" th:text="#{error.500}">An internal server error occurred.</span>-->
+<!--    <span th:case="*" th:text="#{error.general}">An unexpected error occurred.</span>-->
+<!--  </p>-->
+
+<!--  &lt;!&ndash; Exception message (for developers) &ndash;&gt;-->
+<!--  <p th:text="${message}">Exception message</p>-->
+
+
+<!--</body>-->
+
+<!--</html>-->
